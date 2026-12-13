@@ -4,10 +4,38 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Your cart | Fera</title>
-  <meta name="description" content="Review the items in your Fera cart.">
+  <meta name="description" content="Review the items in your Fera cart, change quantities, and see your total, with free shipping on orders over $75.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://paulopsss.github.io/Fera/cart.html">
+  <meta name="theme-color" content="#1c1b19">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fera">
+  <meta property="og:title" content="Your cart | Fera">
+  <meta property="og:description" content="Review the items in your Fera cart, change quantities, and see your total, with free shipping on orders over $75.">
+  <meta property="og:url" content="https://paulopsss.github.io/Fera/cart.html">
+  <meta property="og:image" content="https://paulopsss.github.io/Fera/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fera logo over a cheetah-print T-shirt: Wear the wild.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script>
+    /* Runs before the page paints: switch to the JavaScript layout (so the mobile
+       menu doesn't flash open) and apply the saved theme (so colors never flash). */
+    document.documentElement.classList.remove("no-js");
+    try {
+      var savedTheme = localStorage.getItem("fera-theme");
+      if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -32,6 +60,11 @@
         <span class="cart-text">Cart</span>
         <span class="cart-count" data-cart-count>0</span><span class="visually-hidden"> items</span>
       </a>
+      <button class="theme-toggle" type="button" aria-pressed="false" data-theme-toggle>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="visually-hidden">Dark mode</span>
+      </button>
     </div>
   </header>
 

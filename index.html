@@ -4,11 +4,39 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fera | Animal-inspired streetwear</title>
-  <meta name="description" content="Fera is a streetwear brand where every collection is inspired by one animal: cheetah, polar bear, wolf and snake.">
+  <meta name="description" content="Fera is a streetwear brand where every collection is inspired by one animal: cheetah, polar bear, wolf and snake. Shop tees, hoodies and jackets.">
+  <link rel="canonical" href="https://paulopsss.github.io/Fera/">
+  <meta name="theme-color" content="#1c1b19">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fera">
+  <meta property="og:title" content="Fera | Animal-inspired streetwear">
+  <meta property="og:description" content="Fera is a streetwear brand where every collection is inspired by one animal: cheetah, polar bear, wolf and snake. Shop tees, hoodies and jackets.">
+  <meta property="og:url" content="https://paulopsss.github.io/Fera/">
+  <meta property="og:image" content="https://paulopsss.github.io/Fera/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fera logo over a cheetah-print T-shirt: Wear the wild.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="hero-cheetah.webp" as="image" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="swiper-bundle.min.css">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    /* Runs before the page paints: switch to the JavaScript layout (so the mobile
+       menu doesn't flash open) and apply the saved theme (so colors never flash). */
+    document.documentElement.classList.remove("no-js");
+    try {
+      var savedTheme = localStorage.getItem("fera-theme");
+      if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -33,6 +61,11 @@
         <span class="cart-text">Cart</span>
         <span class="cart-count" data-cart-count>0</span><span class="visually-hidden"> items</span>
       </a>
+      <button class="theme-toggle" type="button" aria-pressed="false" data-theme-toggle>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="visually-hidden">Dark mode</span>
+      </button>
     </div>
   </header>
 
@@ -41,7 +74,7 @@
       <div class="swiper hero-swiper">
         <div class="swiper-wrapper">
             <div class="swiper-slide hero-slide">
-              <img class="hero-img" src="hero-cheetah.webp" alt="" width="1600" height="800">
+              <img class="hero-img" src="hero-cheetah.webp" alt="" width="1600" height="800" fetchpriority="high">
               <div class="container hero-content">
                 <p class="eyebrow">New drop</p>
                 <h1 class="hero-title">The Cheetah collection</h1>
@@ -75,9 +108,10 @@
           <button class="hero-btn hero-next" type="button"><span class="visually-hidden">Next slide</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button>
         </div>
       </div>
+      <a class="scroll-cue" href="#collections"><span class="visually-hidden">Skip to the collections</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </section>
 
-    <section class="section container" aria-labelledby="collections-heading">
+    <section id="collections" class="section container" aria-labelledby="collections-heading">
       <div class="section-head">
         <h2 id="collections-heading">Shop by animal</h2>
         <a class="link-arrow" href="shop.html">View all products</a>
@@ -207,9 +241,6 @@
 
   <script src="data.js" defer></script>
   <script src="main.js" defer></script>
-  <script src="swiper-bundle.min.js" defer></script>
-  <script src="gsap.min.js" defer></script>
-  <script src="ScrollTrigger.min.js" defer></script>
   <script src="home.js" defer></script>
 </body>
 </html>

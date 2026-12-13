@@ -74,6 +74,22 @@
   --color-stone: #8a857c;       /* Stone: borders only */
   --color-line: #d9d1c3;
 
+  /* Theme tokens: the dark-mode block below overrides these */
+  --color-link: #4a5d3a;          /* moss as link/text color */
+  --color-ink: #1c1b19;           /* always-dark brand surfaces: header, footer, badges */
+  --color-ink-raised: #2b2a27;
+  --color-on-ink: #f4efe6;        /* text on ink surfaces */
+  --color-on-ink-muted: #d8d2c6;
+  --color-on-ink-soft: #e9e3d7;
+  --color-on-ink-line: rgba(244, 239, 230, 0.15);
+  --color-error-on-ink: #f0a58a;
+  --color-on-accent: #1c1b19;     /* text on gold, in both themes */
+  --color-selected-bg: #1c1b19;   /* chosen filter chip / size */
+  --color-selected-text: #d99a2b;
+  --color-error-bg: #fbf0ec;
+  --color-success-bg: #eaf0e4;
+  --shadow-lift: 0 18px 36px rgba(28, 27, 25, 0.16);
+
   --font-heading: "Archivo Black", "Arial Black", Arial, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "Space Mono", ui-monospace, "Courier New", monospace;
@@ -93,6 +109,35 @@
   --header-h: 64px;
   --container: 1200px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --speed: 0.25s;
+
+  color-scheme: light;
+}
+
+/* ---------- 1b. Dark theme ----------
+   The whole site changes by overriding a handful of root variables.
+   main.js sets data-theme="dark" on <html> from the header toggle
+   (or from the visitor's system setting on their first visit). */
+[data-theme="dark"] {
+  --color-bg: #161513;
+  --color-surface: #221f1c;
+  --color-text: #f1ebe0;
+  --color-text-muted: #bdb6a9;
+  --color-line: #3a3630;
+  --color-stone: #7d776d;
+  --color-link: #b5cc98;
+  --color-clay: #f0a58a;
+  --color-accent-dark: #e3ac4c;
+  --color-ink: #0b0a09;
+  --color-ink-raised: #1f1d1a;
+  --color-selected-bg: #d99a2b;
+  --color-selected-text: #1c1b19;
+  --color-error-bg: #3a2019;
+  --color-success-bg: #1f2a18;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lift: 0 18px 36px rgba(0, 0, 0, 0.5);
+
+  color-scheme: dark;
 }
 
 /* ---------- 2. Base ---------- */
@@ -157,7 +202,7 @@ p {
 }
 
 a {
-  color: var(--color-moss);
+  color: var(--color-link);
   text-underline-offset: 3px;
 }
 
@@ -212,15 +257,15 @@ ul {
   left: var(--space-4);
   z-index: 100;
   padding: var(--space-2) var(--space-4);
-  background: var(--color-text);
-  color: var(--color-bg);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
   border-radius: 0 0 var(--radius) var(--radius);
   font-weight: 600;
 }
 
 .skip-link:focus {
   top: 0;
-  color: var(--color-bg);
+  color: var(--color-on-ink);
 }
 
 /* ---------- 3. Buttons ---------- */
@@ -250,11 +295,11 @@ ul {
 
 .btn-accent {
   background: var(--color-accent);
-  color: var(--color-text);
+  color: var(--color-on-accent);
 }
 
 .btn-accent:hover {
-  background: var(--color-text);
+  background: var(--color-ink);
   color: var(--color-accent);
 }
 
@@ -271,13 +316,13 @@ ul {
 
 .btn-outline-light {
   background: transparent;
-  border-color: var(--color-bg);
-  color: var(--color-bg);
+  border-color: var(--color-on-ink);
+  color: var(--color-on-ink);
 }
 
 .btn-outline-light:hover {
-  background: var(--color-bg);
-  color: var(--color-text);
+  background: var(--color-on-ink);
+  color: var(--color-ink);
 }
 
 .btn-small {
@@ -295,8 +340,8 @@ ul {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--color-text);
-  color: var(--color-bg);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
 }
 
 .header-inner {
@@ -316,7 +361,7 @@ ul {
 }
 
 .logo:hover {
-  color: var(--color-bg);
+  color: var(--color-on-ink);
 }
 
 .site-nav {
@@ -331,7 +376,7 @@ ul {
   padding: 0;
   background: none;
   border: 0;
-  color: var(--color-bg);
+  color: var(--color-on-ink);
   cursor: pointer;
 }
 
@@ -388,8 +433,8 @@ ul {
   margin: 0;
   padding: var(--space-2) var(--space-4) var(--space-5);
   list-style: none;
-  background: var(--color-text);
-  border-top: 1px solid rgba(244, 239, 230, 0.15);
+  background: var(--color-ink);
+  border-top: 1px solid var(--color-on-ink-line);
 }
 
 .nav-list.is-open {
@@ -414,11 +459,11 @@ ul {
 .nav-list a {
   display: block;
   padding: var(--space-3) 0;
-  color: var(--color-bg);
+  color: var(--color-on-ink);
   font-weight: 600;
   font-size: 1.15rem;
   text-decoration: none;
-  border-bottom: 1px solid rgba(244, 239, 230, 0.1);
+  border-bottom: 1px solid var(--color-on-ink-line);
 }
 
 .nav-list a:hover,
@@ -433,7 +478,7 @@ ul {
   margin-left: auto;
   min-height: 44px;
   padding: 0 var(--space-2);
-  color: var(--color-bg);
+  color: var(--color-on-ink);
   font-weight: 600;
   text-decoration: none;
 }
@@ -465,7 +510,7 @@ ul {
   padding: 0 6px;
   border-radius: 999px;
   background: var(--color-accent);
-  color: var(--color-text);
+  color: var(--color-on-accent);
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 700;
@@ -518,7 +563,7 @@ ul {
 }
 
 .eyebrow-dark {
-  color: var(--color-moss);
+  color: var(--color-link);
 }
 
 .page-head {
@@ -533,12 +578,12 @@ ul {
 
 .page-head-dark {
   padding-block: var(--space-7);
-  background: var(--color-text);
-  color: var(--color-bg);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
 }
 
 .page-head-dark p {
-  color: #d8d2c6;
+  color: var(--color-on-ink-muted);
 }
 
 .badge {
@@ -547,7 +592,7 @@ ul {
   left: var(--space-3);
   padding: 2px 10px;
   border-radius: 999px;
-  background: var(--color-text);
+  background: var(--color-ink);
   color: var(--color-accent);
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -570,8 +615,8 @@ ul {
 /* ---------- 6. Home: hero carousel (Swiper) ---------- */
 .hero {
   position: relative;
-  background: var(--color-text);
-  color: var(--color-bg);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
 }
 
 .hero-swiper {
@@ -618,7 +663,7 @@ ul {
 .hero-text {
   max-width: 38ch;
   font-size: 1.1rem;
-  color: #e9e3d7;
+  color: var(--color-on-ink-soft);
 }
 
 .hero-controls {
@@ -641,7 +686,7 @@ ul {
   border: 2px solid rgba(244, 239, 230, 0.6);
   border-radius: 50%;
   background: rgba(28, 27, 25, 0.6);
-  color: var(--color-bg);
+  color: var(--color-on-ink);
   cursor: pointer;
 }
 
@@ -667,7 +712,7 @@ ul {
 .hero-pagination.swiper-pagination-bullets {
   position: static;
   display: flex;
-  gap: 6px;
+  gap: 14px;
   width: auto;
 }
 
@@ -675,7 +720,7 @@ ul {
   width: 12px;
   height: 12px;
   margin: 0;
-  background: var(--color-bg);
+  background: var(--color-on-ink);
   opacity: 0.5;
 }
 
@@ -709,8 +754,8 @@ ul {
   padding: var(--space-5);
   overflow: hidden;
   border-radius: var(--radius-lg);
-  background-color: var(--color-text); /* solid base so contrast checkers see dark behind the text */
-  color: var(--color-bg);
+  background-color: var(--color-ink); /* solid base so contrast checkers see dark behind the text */
+  color: var(--color-on-ink);
   text-decoration: none;
   isolation: isolate;
 }
@@ -745,7 +790,7 @@ ul {
 
 .collection-tag {
   font-size: 0.95rem;
-  color: #e9e3d7;
+  color: var(--color-on-ink-soft);
 }
 
 /* ---------- 8. Product cards and grid ---------- */
@@ -821,7 +866,7 @@ ul {
   margin-top: var(--space-6);
   padding-block: var(--space-8);
   background: var(--color-moss);
-  color: var(--color-bg);
+  color: var(--color-on-ink);
 }
 
 .manifesto-inner {
@@ -920,9 +965,9 @@ ul {
 }
 
 .check-list input:checked + label {
-  background: var(--color-text);
-  border-color: var(--color-text);
-  color: var(--color-accent);
+  background: var(--color-selected-bg);
+  border-color: var(--color-selected-bg);
+  color: var(--color-selected-text);
 }
 
 .check-list input:focus-visible + label {
@@ -1073,10 +1118,12 @@ textarea:focus {
   z-index: 2;
   display: flex;
   justify-content: center;
-  gap: 6px;
+  gap: 14px; /* keeps each dot's 24px tap area from overlapping its neighbor */
 }
 
 .gallery-pagination .swiper-pagination-bullet {
+  width: 12px;
+  height: 12px;
   margin: 0 !important;
 }
 
@@ -1162,9 +1209,9 @@ textarea:focus {
 }
 
 .size-options input:checked + label {
-  background: var(--color-text);
-  border-color: var(--color-text);
-  color: var(--color-accent);
+  background: var(--color-selected-bg);
+  border-color: var(--color-selected-bg);
+  color: var(--color-selected-text);
 }
 
 .size-options input:focus-visible + label {
@@ -1241,7 +1288,7 @@ textarea:focus {
   min-height: 1.5em;
   margin: var(--space-3) 0 0;
   font-weight: 600;
-  color: var(--color-moss);
+  color: var(--color-link);
 }
 
 .form-msg.is-error {
@@ -1289,7 +1336,7 @@ textarea:focus {
 }
 
 .accordion-btn:hover {
-  color: var(--color-moss);
+  color: var(--color-link);
 }
 
 .accordion-panel {
@@ -1339,7 +1386,7 @@ textarea:focus {
 .look-tag {
   font-family: var(--font-mono);
   font-weight: 700;
-  color: var(--color-moss);
+  color: var(--color-link);
 }
 
 .look-subhead {
@@ -1433,8 +1480,8 @@ textarea:focus {
   display: flex;
   flex-direction: column-reverse;
   padding: var(--space-5);
-  background: var(--color-text);
-  color: var(--color-bg);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
   border-radius: var(--radius-lg);
 }
 
@@ -1520,14 +1567,14 @@ textarea:focus {
 
 [aria-invalid="true"] {
   border-color: var(--color-clay) !important;
-  background: #fbf0ec;
+  background: var(--color-error-bg);
 }
 
 .form-success {
   margin-top: var(--space-5);
   padding: var(--space-4);
   border-left: 6px solid var(--color-moss);
-  background: #eaf0e4;
+  background: var(--color-success-bg);
   border-radius: var(--radius);
 }
 
@@ -1538,8 +1585,8 @@ textarea:focus {
 .contact-card {
   margin-top: var(--space-6);
   padding: var(--space-5);
-  background: var(--color-text);
-  color: var(--color-bg);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
   border-radius: var(--radius-lg);
 }
 
@@ -1657,7 +1704,7 @@ textarea:focus {
 
 .ship-note {
   font-size: 0.9rem;
-  color: var(--color-moss);
+  color: var(--color-link);
   font-weight: 600;
 }
 
@@ -1665,8 +1712,8 @@ textarea:focus {
 .site-footer {
   margin-top: auto;
   padding-top: var(--space-7);
-  background: var(--color-text);
-  color: #d8d2c6;
+  background: var(--color-ink);
+  color: var(--color-on-ink-muted);
 }
 
 .footer-grid {
@@ -1685,7 +1732,7 @@ textarea:focus {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-bg);
+  color: var(--color-on-ink);
 }
 
 .footer-nav ul {
@@ -1696,7 +1743,7 @@ textarea:focus {
 .footer-nav a {
   display: inline-block;
   padding: var(--space-1) 0;
-  color: #d8d2c6;
+  color: var(--color-on-ink-muted);
   text-decoration: none;
 }
 
@@ -1709,7 +1756,7 @@ textarea:focus {
   display: block;
   margin-bottom: var(--space-1);
   font-weight: 600;
-  color: var(--color-bg);
+  color: var(--color-on-ink);
 }
 
 .newsletter-row {
@@ -1724,8 +1771,8 @@ textarea:focus {
   padding: var(--space-2) var(--space-3);
   border: 2px solid var(--color-stone);
   border-radius: 999px;
-  background: #2b2a27;
-  color: var(--color-bg);
+  background: var(--color-ink-raised);
+  color: var(--color-on-ink);
 }
 
 .newsletter .form-msg {
@@ -1733,13 +1780,13 @@ textarea:focus {
 }
 
 .newsletter .form-msg.is-error {
-  color: #f0a58a;
+  color: var(--color-error-on-ink);
 }
 
 .footer-bottom {
   margin-top: var(--space-6);
   padding-block: var(--space-4);
-  border-top: 1px solid rgba(244, 239, 230, 0.15);
+  border-top: 1px solid var(--color-on-ink-line);
   font-size: 0.85rem;
 }
 
@@ -1750,6 +1797,259 @@ textarea:focus {
 /* ---------- 17. Scroll reveal (GSAP sets the start state only when JS runs) ---------- */
 .reveal {
   will-change: transform, opacity;
+}
+
+/* ---------- 18. Polish: transitions, keyframes and the theme toggle ---------- */
+
+/* Smooth color change when switching between light and dark */
+body,
+.site-header,
+.site-footer,
+.product-card-media,
+.filters,
+.value-card,
+.contact-form-wrap,
+.cart-summary {
+  transition: background-color var(--speed) ease, color var(--speed) ease, border-color var(--speed) ease;
+}
+
+/* Transition 1: buttons lift and cast a shadow on hover */
+.btn {
+  transition: transform var(--speed) var(--ease), box-shadow var(--speed) var(--ease),
+    background-color var(--speed), color var(--speed), border-color var(--speed);
+}
+
+.btn:hover {
+  box-shadow: var(--shadow-lift);
+}
+
+.btn:active {
+  box-shadow: none;
+}
+
+/* Transition 2: link underlines that grow from left to right */
+.link-arrow,
+.footer-nav a,
+.look-list a,
+.breadcrumb a,
+.cart-item h3 a {
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  transition: background-size 0.35s var(--ease), color var(--speed);
+}
+
+.link-arrow:hover,
+.link-arrow:focus-visible,
+.footer-nav a:hover,
+.footer-nav a:focus-visible,
+.look-list a:hover,
+.look-list a:focus-visible,
+.breadcrumb a:hover,
+.breadcrumb a:focus-visible,
+.cart-item h3 a:hover,
+.cart-item h3 a:focus-visible {
+  background-size: 100% 2px;
+  text-decoration: none;
+}
+
+/* Links that sit still show a thin underline so they read as links */
+.look-list a,
+.breadcrumb a,
+.cart-item h3 a {
+  background-image: linear-gradient(currentColor, currentColor), linear-gradient(var(--color-line), var(--color-line));
+  background-size: 0% 2px, 100% 2px;
+}
+
+.look-list a:hover,
+.look-list a:focus-visible,
+.breadcrumb a:hover,
+.breadcrumb a:focus-visible,
+.cart-item h3 a:hover,
+.cart-item h3 a:focus-visible {
+  background-size: 100% 2px, 100% 2px;
+}
+
+/* Transition 3: cards lift (translateY + box-shadow) on hover */
+.product-card-media,
+.value-card,
+.collection-card a,
+.stats div {
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background-color var(--speed);
+}
+
+.product-card-link:hover .product-card-media,
+.product-card-link:focus-visible .product-card-media,
+.collection-card a:hover,
+.collection-card a:focus-visible,
+.value-card:hover,
+.stats div:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lift);
+}
+
+/* Keyframe 1: hero text rises in on page load, and again each time a slide
+   becomes active. Both rules use the same animation name, so it doesn't
+   replay when Swiper starts and marks the first slide active. */
+.hero-swiper:not(.swiper-initialized) .hero-slide:first-child .hero-content > *,
+.swiper-slide-active .hero-content > * {
+  animation: hero-rise 0.8s var(--ease) both;
+}
+
+.hero-swiper:not(.swiper-initialized) .hero-slide:first-child .hero-content > :nth-child(2),
+.swiper-slide-active .hero-content > :nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.hero-swiper:not(.swiper-initialized) .hero-slide:first-child .hero-content > :nth-child(3),
+.swiper-slide-active .hero-content > :nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+.hero-swiper:not(.swiper-initialized) .hero-slide:first-child .hero-content > :nth-child(4),
+.swiper-slide-active .hero-content > :nth-child(4) {
+  animation-delay: 0.36s;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Keyframe 4: fade-in on scroll (home.js adds .in-view as each card enters the screen) */
+.in-view {
+  animation: fade-up 0.7s var(--ease) both;
+}
+
+.collection-card:nth-child(2).in-view,
+.product-card:nth-child(2).in-view {
+  animation-delay: 0.08s;
+}
+
+.collection-card:nth-child(3).in-view,
+.product-card:nth-child(3).in-view {
+  animation-delay: 0.16s;
+}
+
+.collection-card:nth-child(4).in-view,
+.product-card:nth-child(4).in-view {
+  animation-delay: 0.24s;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Keyframe 2: bouncing "scroll down" arrow at the bottom of the hero */
+.scroll-cue {
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-5);
+  z-index: 3;
+  display: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  color: var(--color-accent);
+  animation: bounce 1.8s ease-in-out infinite;
+}
+
+.scroll-cue svg {
+  width: 22px;
+  height: 22px;
+}
+
+.scroll-cue:hover {
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+/* Keyframe 3: the toggle icon spins in when the theme changes */
+@keyframes spin-in {
+  from {
+    transform: rotate(-120deg) scale(0.6);
+    opacity: 0;
+  }
+
+  to {
+    transform: rotate(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Dark mode toggle button */
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  margin-left: var(--space-1);
+  padding: 0;
+  border: 2px solid var(--color-on-ink-line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-on-ink);
+  cursor: pointer;
+  transition: border-color var(--speed), color var(--speed), transform var(--speed) var(--ease);
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  transform: rotate(-15deg);
+}
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+  animation: spin-in 0.45s var(--ease);
+}
+
+.theme-toggle .i-sun,
+[data-theme="dark"] .theme-toggle .i-moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle .i-sun {
+  display: block;
+}
+
+/* Dark mode: product art keeps its light background, so soften it a touch */
+[data-theme="dark"] .product-card-media img,
+[data-theme="dark"] .gallery-main img,
+[data-theme="dark"] .cart-item img {
+  filter: brightness(0.92);
 }
 
 /* ==========================================================================
@@ -1866,6 +2166,11 @@ textarea:focus {
 
   .cart-link {
     margin-left: var(--space-5);
+  }
+
+  .scroll-cue {
+    display: grid;
+    right: var(--space-6);
   }
 
   .hero-slide {
@@ -2005,6 +2310,196 @@ textarea:focus {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   19. Print stylesheet
+   Clean, ink-friendly pages: no navigation, buttons, forms or animation;
+   black text on white; link addresses printed after links in the content.
+   ========================================================================== */
+@media print {
+  @page {
+    margin: 1.5cm;
+  }
+
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html {
+    font-size: 11pt;
+  }
+
+  body {
+    display: block;
+    line-height: 1.45;
+  }
+
+  /* Hide what doesn't work on paper */
+  .skip-link,
+  .site-nav,
+  .cart-link,
+  .theme-toggle,
+  .hero-controls,
+  .scroll-cue,
+  .gallery-nav,
+  .gallery-pagination,
+  .gallery-thumbs,
+  .filter-toggle,
+  .filters,
+  .results-bar .sort,
+  .add-form,
+  .newsletter,
+  .footer-nav,
+  .btn,
+  .link-btn,
+  .qty,
+  .contact-form,
+  .form-note,
+  [data-checkout],
+  [data-checkout-msg] {
+    display: none !important;
+  }
+
+  .site-header {
+    position: static;
+    border-bottom: 2pt solid #000;
+  }
+
+  .header-inner {
+    min-height: 0;
+    padding-block: 0.3cm;
+  }
+
+  .logo {
+    font-size: 20pt;
+  }
+
+  /* Hero: print only the first slide's text, no background art */
+  .hero-slide {
+    min-height: 0;
+    display: block;
+  }
+
+  .hero-slide ~ .hero-slide,
+  .hero-img,
+  .hero-slide::after,
+  .collection-card img,
+  .collection-card a::before,
+  .look-number {
+    display: none !important;
+  }
+
+  .hero-content {
+    padding-block: 0.5cm;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  h1 {
+    font-size: 26pt;
+  }
+
+  h2 {
+    font-size: 18pt;
+  }
+
+  /* Keep cards and list rows whole */
+  .product-card,
+  .collection-card,
+  .value-card,
+  .cart-item,
+  .look,
+  .stats div,
+  figure,
+  img {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .collection-card a {
+    min-height: 0;
+    padding: 0.2cm 0;
+  }
+
+  .product-grid,
+  .product-grid-four,
+  .product-grid-shop {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 0.5cm !important;
+  }
+
+  .product-card-media img {
+    max-width: 4cm;
+  }
+
+  .section,
+  .look,
+  .manifesto {
+    padding-block: 0.5cm;
+  }
+
+  .look-inner,
+  .product-layout,
+  .contact-layout,
+  .cart-layout,
+  .about-intro,
+  .shop-layout {
+    display: block;
+  }
+
+  .look-media img,
+  .gallery-main img,
+  .about-figure img {
+    max-width: 8cm;
+    margin-bottom: 0.4cm;
+  }
+
+  .gallery-main .swiper-slide ~ .swiper-slide {
+    display: none;
+  }
+
+  .stats div,
+  .value-card,
+  .cart-summary,
+  .contact-card,
+  .empty-state {
+    border: 1pt solid #000;
+  }
+
+  .accordion-panel[hidden] {
+    display: block !important;
+  }
+
+  /* Show where links go */
+  main a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    font-weight: 400;
+  }
+
+  .site-footer {
+    margin-top: 0.8cm;
+    padding-top: 0.4cm;
+    border-top: 1pt solid #000;
+  }
+
+  .footer-grid {
+    display: block;
   }
 }

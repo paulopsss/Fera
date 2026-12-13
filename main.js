@@ -169,6 +169,44 @@
     });
   });
 
+  /* ---------- Dark mode toggle ----------
+     Flips data-theme on <html>. Every color on the site comes from CSS
+     custom properties, and [data-theme="dark"] in styles.css overrides them. */
+  var root = document.documentElement;
+  var themeButtons = document.querySelectorAll("[data-theme-toggle]");
+
+  function syncThemeButtons() {
+    var dark = root.getAttribute("data-theme") === "dark";
+    themeButtons.forEach(function (button) {
+      button.setAttribute("aria-pressed", String(dark));
+    });
+  }
+
+  themeButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      var dark = root.getAttribute("data-theme") !== "dark";
+      if (dark) {
+        root.setAttribute("data-theme", "dark");
+      } else {
+        root.removeAttribute("data-theme");
+      }
+      try {
+        localStorage.setItem("fera-theme", dark ? "dark" : "light");
+      } catch (err) {
+        /* storage blocked: the theme still changes for this page */
+      }
+      /* restart the icon's spin-in keyframe animation */
+      button.querySelectorAll("svg").forEach(function (icon) {
+        icon.style.animation = "none";
+        void icon.offsetWidth;
+        icon.style.animation = "";
+      });
+      syncThemeButtons();
+    });
+  });
+
+  syncThemeButtons();
+
   /* ---------- Footer year ---------- */
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();

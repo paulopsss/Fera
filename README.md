@@ -45,14 +45,35 @@ Every page shares the same header navigation (a hamburger menu on phones) and th
 6. **Contact form validation**: inline error messages, focus moves to the first error, an order-number field that appears only when needed, and a live character counter
 7. **Mobile navigation menu** that closes with the Escape key
 8. **Newsletter email validation** in the footer
+9. **Dark mode toggle** in the header, saved between visits (Week 15)
 
 ## External libraries
 
 - **[Swiper](https://swiperjs.com/) 11**: hero carousel on Home and the product photo gallery with thumbnails
-- **[GSAP](https://gsap.com/) 3 with ScrollTrigger**: scroll reveal animations on Home and the Lookbook, including a parallax effect
+- **[GSAP](https://gsap.com/) 3 with ScrollTrigger**: scroll animations on the Lookbook, including a parallax effect
 - **Google Fonts** (Archivo Black, Inter, Space Mono), self-hosted from the [@fontsource](https://fontsource.org/) packages under the SIL Open Font License
 
 The library files are included in the project, so the site doesn't depend on a CDN.
+
+## Production optimizations (Week 14)
+
+- **Images:** all artwork served as WebP (1.4 MB total instead of 6.1 MB as PNG), with 400px thumbnails for product cards and `width`/`height` on every image
+- **Meta tags:** a unique title and meta description on every page, canonical URLs, Open Graph and Twitter card tags with a 1200 × 630 share image (`og-image.jpg`)
+- **Favicon:** `favicon.svg`, `favicon-32.png` and `apple-touch-icon.png`
+- **Print stylesheet:** an `@media print` block at the end of `styles.css` hides navigation, buttons and forms, prints black on white, opens accordions and keeps cards from splitting across pages
+- **Crawling:** `robots.txt` and `sitemap.xml`; the cart page is `noindex`
+
+## Week 15: animations, theming and performance
+
+| Requirement | What I did | Where |
+| --- | --- | --- |
+| 3+ CSS transitions | **Buttons** lift and cast a shadow on hover. **Links** get an underline that grows from left to right. **Cards** (products, collections, values, stats) lift with `transform: translateY(-6px)` plus a larger `box-shadow`. Colors also fade smoothly when the theme changes. | `styles.css`, section 18 |
+| 1+ keyframe animation | Four `@keyframes`: `hero-rise` (hero text animation, replays on every slide), `fade-up` (fade-in on scroll, started by an IntersectionObserver in `home.js`), `bounce` (bouncing scroll-down arrow in the hero) and `spin-in` (the theme toggle icon). | `styles.css`, section 18; `home.js` |
+| CSS custom properties | All colors, the spacing scale (`--space-1` to `--space-8`), radii, shadows and fonts are variables in `:root`. Changing 4 root variables re-themes the whole site (see `theme-demo-root-variables.png`). | `styles.css`, sections 1 and 1b |
+| Dark mode toggle | The moon/sun button in the header sets `data-theme="dark"` on `<html>`, and `[data-theme="dark"]` overrides about 15 root variables. The choice is saved in `localStorage`, follows the system setting on a first visit, and is applied before the page paints so it never flashes. Both themes pass WCAG AA contrast. | `styles.css` 1b; `main.js`; inline script in each page's `<head>` |
+| PageSpeed 80+ on mobile | Performance work: preloaded the hero image and main fonts, loaded Swiper on Home only after the page finishes loading, replaced GSAP on Home with a CSS keyframe, and fixed a layout shift caused by the menu flashing open before JavaScript ran. Mobile Lighthouse scores: 88 to 98 on all 7 pages. | all pages |
+
+Reduced motion is respected: with "reduce motion" turned on in the system settings, animations and the slideshow autoplay are switched off.
 
 ## Validation and accessibility results
 
@@ -72,7 +93,7 @@ All files sit at the top level of the project.
 | --- | --- |
 | Pages | `index.html`, `shop.html`, `product.html`, `lookbook.html`, `about.html`, `contact.html`, `cart.html` |
 | Styles | `styles.css` (main stylesheet), `swiper-bundle.min.css` (library) |
-| Scripts | `main.js` (shared: menu, cart storage, accordions, newsletter), `data.js` (product catalog), `home.js`, `shop.js`, `product.js`, `cart.js`, `contact.js`, `lookbook.js` |
+| Scripts | `main.js` (shared: menu, cart storage, accordions, newsletter, dark mode), `data.js` (product catalog), `home.js`, `shop.js`, `product.js`, `cart.js`, `contact.js`, `lookbook.js` |
 | Libraries | `swiper-bundle.min.js`, `gsap.min.js`, `ScrollTrigger.min.js` |
 | Fonts | `.woff2` files for Archivo Black, Inter and Space Mono, plus `LICENSE-fonts-OFL.txt` |
 | Images | Product photos (`*-1.webp`, `*-2.webp`, `*-3.webp`, plus `-sm` thumbnails), hero banners (`hero-*.webp`), print patterns (`cheetah.webp`, `polar.webp`, `wolf.webp`, `snake.webp`) and `favicon.svg` |

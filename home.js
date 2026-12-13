@@ -1,17 +1,29 @@
 /* ==========================================================================
    Fera home page
    - Hero carousel with Swiper (external library), with a pause button
-   - Scroll reveal animations with GSAP + ScrollTrigger (external library)
+   - Fade-in on scroll: a CSS @keyframes animation started by IntersectionObserver
    ========================================================================== */
 (function () {
   "use strict";
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Hero carousel ---------- */
-  if (window.Swiper) {
+  /* ---------- Hero carousel ----------
+     The first slide shows without any JavaScript, so Swiper (150 KB) is loaded
+     only after the page has finished loading. That keeps it from competing with
+     the hero image for bandwidth (better PageSpeed score). */
+  function loadSwiper(callback) {
+    if (window.Swiper) { callback(); return; }
+    var script = document.createElement("script");
+    script.src = "swiper-bundle.min.js";
+    script.onload = callback;
+    document.body.appendChild(script);
+  }
+
+  function startHero() {
+    if (!window.Swiper) { return; }
     var hero = new Swiper(".hero-swiper", {
-      loop: true,
+      rewind: true,
       speed: 700,
       effect: "fade",
       fadeEffect: { crossFade: true },
@@ -52,31 +64,28 @@
     });
   }
 
-  /* ---------- Scroll reveals ---------- */
-  if (window.gsap && window.ScrollTrigger && !reduceMotion) {
-    gsap.registerPlugin(ScrollTrigger);
+  if (document.readyState === "complete") {
+    loadSwiper(startHero);
+  } else {
+    window.addEventListener("load", function () { loadSwiper(startHero); });
+  }
 
-    gsap.from(".hero-swiper .swiper-slide-active .hero-content > *", {
-      y: 30,
-      opacity: 0,
-      duration: 0.8,
-      stagger: 0.12,
-      ease: "power3.out"
-    });
+  /* ---------- Fade-in on scroll ----------
+     A small IntersectionObserver adds .in-view when a card scrolls into view;
+     the fade-up @keyframes animation in styles.css does the rest. Nothing is
+     hidden before that, so the page reads fine without JavaScript. */
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
 
-    ScrollTrigger.batch(".collection-card, .product-card", {
-      start: "top 90%",
-      once: true,
-      onEnter: function (cards) {
-        gsap.from(cards, { y: 40, opacity: 0, duration: 0.7, stagger: 0.1, ease: "power3.out" });
-      }
-    });
-
-    gsap.from(".manifesto-inner", {
-      scrollTrigger: { trigger: ".manifesto", start: "top 80%", once: true },
-      scale: 0.94,
-      duration: 0.9,
-      ease: "power3.out"
+    document.querySelectorAll(".collection-card, .product-grid .product-card, .manifesto-inner").forEach(function (el) {
+      observer.observe(el);
     });
   }
 })();

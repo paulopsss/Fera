@@ -28,7 +28,6 @@
     gsap.from(media, {
       scrollTrigger: { trigger: section, start: "top 75%", once: true },
       x: flip ? 80 : -80,
-      opacity: 0,
       duration: 1,
       ease: "power3.out"
     });
