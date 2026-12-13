@@ -11,9 +11,10 @@
 
   gsap.registerPlugin(ScrollTrigger);
 
+  /* Text only slides, it never fades: contrast checkers (WAVE) read
+     faded-out text as "very low contrast" before you scroll to it. */
   gsap.from(".page-head-dark h1, .page-head-dark p", {
     y: 40,
-    opacity: 0,
     duration: 0.9,
     stagger: 0.15,
     ease: "power3.out"
@@ -35,7 +36,6 @@
     gsap.from(text.children, {
       scrollTrigger: { trigger: section, start: "top 70%", once: true },
       y: 30,
-      opacity: 0,
       duration: 0.7,
       stagger: 0.08,
       ease: "power2.out"

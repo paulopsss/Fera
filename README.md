@@ -1,8 +1,9 @@
 # Fera: animal-inspired streetwear website
 
-Final website project. Fera is a small-business site for a streetwear brand where every collection is built around one animal: cheetah, polar bear, wolf and snake.
+**Live site:** https://paulopsss.github.io/Fera/
+**Repository:** https://github.com/paulopsss/Fera
 
-**Live site:** `https://YOUR-USERNAME.github.io/fera/` (fill in after deploying, see below)
+Fera is a small-business website for a streetwear brand where every collection is built around one animal: cheetah, polar bear, wolf and snake. The site is aimed at young, urban shoppers who browse mostly on their phones, so it was designed mobile-first.
 
 ## Pages (7)
 
@@ -16,79 +17,64 @@ Final website project. Fera is a small-business site for a streetwear brand wher
 | Contact | `contact.html` | Validated contact form and FAQ accordion |
 | Cart | `cart.html` | Saved cart with quantity controls and live totals |
 
-Every page shares the same header navigation (hamburger menu on phones) and footer.
+Every page shares the same header navigation (a hamburger menu on phones) and the same footer.
 
-## How it meets the requirements
+## HTML structure and semantics
 
-**HTML structure and semantics**
 - Semantic landmarks on every page: `header`, `nav` (main, footer and breadcrumb), `main`, `section`, `article`, `aside`, `footer`
-- One `h1` per page and a logical heading order; `figure`/`figcaption`, `dl` for stats and totals, `fieldset`/`legend` for grouped inputs
-- Skip link, `aria-current="page"` on the active nav link, descriptive `alt` text on every image
+- One `h1` per page and a logical heading order
+- `figure`/`figcaption`, `dl` for stats and order totals, and `fieldset`/`legend` for grouped form inputs
+- A skip link, `aria-current="page"` on the active nav link, and descriptive `alt` text on every image
 
-**CSS design and responsiveness**
-- Mobile-first: base styles target 320px phones; breakpoints at 600px, 900px, 1200px and 1600px
+## CSS design and responsiveness
+
+- Mobile-first: base styles target 320px phones, with breakpoints at 600px, 900px, 1200px and 1600px; tested from 320px to 1920px
 - CSS Grid for page layouts and product grids; Flexbox for the header, buttons, forms and cards
-- Custom properties for the full palette and font system; fluid type with `clamp()`
-- Self-hosted fonts (Archivo Black, Inter, Space Mono), hover and focus states, and `prefers-reduced-motion` support
+- Custom properties (CSS variables) for the full color palette and font system; fluid type sizes with `clamp()`
+- **Palette:** Bone `#F4EFE6`, Asphalt `#1C1B19`, Savanna ochre `#D99A2B`, Moss `#4A5D3A`, Clay `#A3472A`, Stone `#8A857C`, taken from animal habitats and city streets
+- **Fonts:** Archivo Black (headings), Inter (body text) and Space Mono (prices and tags), self-hosted
+- Hover and focus states on every control, and support for `prefers-reduced-motion`
 
-**JavaScript interactivity**
-1. Hero slideshow with previous/next, dots and a pause button (home)
-2. Dynamic product grid: built from `js/data.js`, filtered and sorted live, filters saved in the URL (shop)
-3. Product page loaded from the URL (`?id=`), with size validation and add-to-cart
-4. Shopping cart saved in `localStorage`: change quantity, remove items, live totals and a free-shipping message
-5. Accordions (product details, FAQ)
-6. Contact form validation: inline errors, focus on the first error, an order-number field that appears only when needed, and a live character counter
-7. Mobile navigation menu (closes with Escape)
-8. Newsletter email validation in the footer
+## JavaScript interactivity
 
-**External libraries** (saved in `js/vendor` and `css/vendor` so the site works without a CDN)
-- [Swiper](https://swiperjs.com/) 11: hero carousel and product photo gallery with thumbnails
-- [GSAP](https://gsap.com/) 3 with ScrollTrigger: scroll reveals on Home and the Lookbook, including parallax
-- Fonts from Google Fonts, self-hosted from the [@fontsource](https://fontsource.org/) packages (SIL Open Font License)
+1. **Hero slideshow** with previous/next buttons, dots and a pause button (Home)
+2. **Dynamic product grid** built from `data.js`, filtered and sorted live, with filters saved in the URL (Shop)
+3. **Product page** loaded from the URL (`?id=`), with a swipeable photo gallery, size validation and add-to-cart
+4. **Shopping cart** saved in `localStorage`: change quantities, remove items, live totals and a free-shipping message
+5. **Accordions** for product details and the FAQ
+6. **Contact form validation**: inline error messages, focus moves to the first error, an order-number field that appears only when needed, and a live character counter
+7. **Mobile navigation menu** that closes with the Escape key
+8. **Newsletter email validation** in the footer
 
-**Validation and accessibility**
-- Checked with the W3C Nu HTML Checker (all 7 pages, plus `styles.css`): 0 errors, 0 warnings
-- Checked with axe-core for WCAG 2.1 AA on every page and in every interactive state, at phone and desktop sizes: 0 violations
-- Keyboard accessible throughout; visible focus outlines; form errors are announced to screen readers
+## External libraries
 
-## Folder structure
+- **[Swiper](https://swiperjs.com/) 11**: hero carousel on Home and the product photo gallery with thumbnails
+- **[GSAP](https://gsap.com/) 3 with ScrollTrigger**: scroll reveal animations on Home and the Lookbook, including a parallax effect
+- **Google Fonts** (Archivo Black, Inter, Space Mono), self-hosted from the [@fontsource](https://fontsource.org/) packages under the SIL Open Font License
 
-```
-fera/
-├── index.html, shop.html, product.html, lookbook.html, about.html, contact.html, cart.html
-├── css/
-│   ├── styles.css          main stylesheet (mobile-first)
-│   └── vendor/             Swiper CSS
-├── js/
-│   ├── data.js             product catalog
-│   ├── main.js             shared: menu, cart storage, accordions, newsletter
-│   ├── home.js, shop.js, product.js, cart.js, contact.js, lookbook.js
-│   └── vendor/             Swiper, GSAP, ScrollTrigger
-├── fonts/                  self-hosted web fonts
-└── images/                 product, hero and pattern artwork (WebP)
-```
+The library files are included in the project, so the site doesn't depend on a CDN.
 
-## Deploy to GitHub Pages
+## Validation and accessibility results
 
-1. Sign in to GitHub and create a new **public** repository named `fera`.
-2. On the repository page, click **uploading an existing file**. Drag in everything **inside** the `fera` folder (so `index.html` sits at the top level, not inside another folder), then click **Commit changes**.
-3. Go to **Settings > Pages**. Under **Build and deployment**, set **Source** to **Deploy from a branch**, the branch to `main` and the folder to `/ (root)`, then click **Save**.
-4. Wait 1 to 2 minutes, then refresh the page. Your live URL appears at the top: `https://YOUR-USERNAME.github.io/fera/`.
-5. Paste that URL at the top of this README and in your submission.
+| Check | Tool | Result |
+| --- | --- | --- |
+| HTML (all 7 pages) | W3C Nu HTML Checker | No errors or warnings |
+| CSS (`styles.css`) | W3C CSS Validator, CSS level 3 + SVG | No errors found |
+| Accessibility (all 7 pages) | WAVE by WebAIM | 0 errors, 0 contrast errors |
 
-## Validation screenshots (take these from the live URL)
+Screenshots of every result are in the `Validation screenshots` folder of the submission.
 
-- **W3C HTML:** go to https://validator.w3.org/nu/, choose **Check by address**, and paste each page's live URL (all 7). Screenshot each "No errors" result.
-- **W3C CSS:** go to https://jigsaw.w3.org/css-validator/, choose **By URI**, and paste `https://YOUR-USERNAME.github.io/fera/css/styles.css`. Screenshot the result.
-- **WAVE:** go to https://wave.webaim.org/, paste each page's live URL and screenshot the summary panel showing **0 Errors**. For the cart, add an item first so the full page is tested.
+## Files
 
-If the CSS validator shows **warnings** (not errors) for vendor prefixes like `-webkit-text-size-adjust`, that is expected and still counts as zero errors.
+All files sit at the top level of the project.
 
-## 5-minute presentation outline
+| Type | Files |
+| --- | --- |
+| Pages | `index.html`, `shop.html`, `product.html`, `lookbook.html`, `about.html`, `contact.html`, `cart.html` |
+| Styles | `styles.css` (main stylesheet), `swiper-bundle.min.css` (library) |
+| Scripts | `main.js` (shared: menu, cart storage, accordions, newsletter), `data.js` (product catalog), `home.js`, `shop.js`, `product.js`, `cart.js`, `contact.js`, `lookbook.js` |
+| Libraries | `swiper-bundle.min.js`, `gsap.min.js`, `ScrollTrigger.min.js` |
+| Fonts | `.woff2` files for Archivo Black, Inter and Space Mono, plus `LICENSE-fonts-OFL.txt` |
+| Images | Product photos (`*-1.webp`, `*-2.webp`, `*-3.webp`, plus `-sm` thumbnails), hero banners (`hero-*.webp`), print patterns (`cheetah.webp`, `polar.webp`, `wolf.webp`, `snake.webp`) and `favicon.svg` |
 
-1. **The idea (30 s):** Fera, streetwear where every collection is one animal. Audience: young, urban, mobile-first shoppers.
-2. **Design decisions (1 min):** The palette (Bone, Asphalt, Savanna ochre, Moss, Clay) comes from animal habitats and city streets. The fonts are Archivo Black for bold streetwear headings, Inter for readability and Space Mono for "product tag" prices. The design is mobile-first because the audience shops on phones.
-3. **Live demo, phone size (1.5 min):** Open the hamburger menu. Swipe the hero carousel and show the pause button. Tap a collection to open the Shop already filtered, add a filter, and change the sort.
-4. **Live demo, desktop (1 min):** On a product page, show the gallery thumbnails, try Add to cart without a size (error), then pick a size and add it. Open the Cart and change the quantity (the totals update). Scroll the Lookbook for the GSAP animations. Submit the empty contact form to show the inline errors.
-5. **Under the hood (45 s):** Grid and Flexbox layouts, CSS variables, the cart in `localStorage`, Swiper and GSAP, and validation with 0 errors on W3C and WAVE.
-6. **Wrap-up (15 s):** What you'd add next, for example real product photos or a working checkout.
+Products are not for sale; Fera is a student project.

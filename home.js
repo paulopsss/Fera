@@ -75,7 +75,6 @@
     gsap.from(".manifesto-inner", {
       scrollTrigger: { trigger: ".manifesto", start: "top 80%", once: true },
       scale: 0.94,
-      opacity: 0,
       duration: 0.9,
       ease: "power3.out"
     });
