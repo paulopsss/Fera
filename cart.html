@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your cart | Fera</title>
+  <meta name="description" content="Review the items in your Fera cart.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">FERA<span class="visually-hidden"> home</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list">
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+          <span class="visually-hidden">Menu</span>
+        </button>
+        <ul id="nav-list" class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="lookbook.html">Lookbook</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="cart-link" href="cart.html" aria-current="page">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 7h12l-1 13H7L6 7Zm3 0a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span class="cart-text">Cart</span>
+        <span class="cart-count" data-cart-count>0</span><span class="visually-hidden"> items</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="page-head container">
+      <h1>Your cart</h1>
+    </div>
+    <div class="container cart-layout">
+      <section class="cart-items" aria-labelledby="items-heading">
+        <h2 id="items-heading" class="visually-hidden">Items</h2>
+        <ul class="cart-list" data-cart-list></ul>
+        <div class="empty-state" data-cart-empty>
+          <p>Your cart is empty. The wild is waiting.</p>
+          <a class="btn btn-accent" href="shop.html">Start shopping</a>
+        </div>
+      </section>
+      <section class="cart-summary" aria-labelledby="summary-heading" data-cart-summary hidden>
+        <h2 id="summary-heading">Order summary</h2>
+        <dl>
+          <div><dt>Subtotal</dt><dd data-subtotal>$0.00</dd></div>
+          <div><dt>Shipping</dt><dd data-shipping>$0.00</dd></div>
+          <div class="total"><dt>Total</dt><dd data-total>$0.00</dd></div>
+        </dl>
+        <p class="ship-note" data-ship-note></p>
+        <button class="btn btn-accent btn-block" type="button" data-checkout>Checkout</button>
+        <p class="form-msg" role="status" data-checkout-msg></p>
+      </section>
+      <p class="cart-status visually-hidden" role="status" data-cart-status></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="logo logo-footer">FERA</p>
+        <p>Streetwear inspired by the animal kingdom. Every collection, one animal.</p>
+        <p class="footer-social">Follow us: <span class="mono">@fera.wild</span></p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <h2 class="footer-heading">Explore</h2>
+        <ul>
+          <li><a href="shop.html">Shop all</a></li>
+          <li><a href="lookbook.html">Lookbook</a></li>
+          <li><a href="about.html">About Fera</a></li>
+          <li><a href="contact.html">Contact and FAQ</a></li>
+          <li><a href="cart.html">Your cart</a></li>
+        </ul>
+      </nav>
+      <form class="newsletter" data-newsletter novalidate>
+        <h2 class="footer-heading" id="newsletter-heading">Join the pack</h2>
+        <p id="newsletter-desc">New drops and early access, about twice a month.</p>
+        <label for="newsletter-email">Email address</label>
+        <div class="newsletter-row">
+          <input id="newsletter-email" name="email" type="email" autocomplete="email" required aria-describedby="newsletter-desc newsletter-msg">
+          <button class="btn btn-accent" type="submit">Sign up</button>
+        </div>
+        <p class="form-msg" id="newsletter-msg" role="status"></p>
+      </form>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span data-year>2026</span> Fera. Student project: products are not for sale.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/cart.js" defer></script>
+</body>
+</html>

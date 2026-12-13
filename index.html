@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fera | Animal-inspired streetwear</title>
+  <meta name="description" content="Fera is a streetwear brand where every collection is inspired by one animal: cheetah, polar bear, wolf and snake.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/vendor/swiper-bundle.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">FERA<span class="visually-hidden"> home</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list">
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+          <span class="visually-hidden">Menu</span>
+        </button>
+        <ul id="nav-list" class="nav-list">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="lookbook.html">Lookbook</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="cart-link" href="cart.html">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 7h12l-1 13H7L6 7Zm3 0a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span class="cart-text">Cart</span>
+        <span class="cart-count" data-cart-count>0</span><span class="visually-hidden"> items</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-roledescription="carousel" aria-label="Featured collections">
+      <div class="swiper hero-swiper">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide hero-slide">
+              <img class="hero-img" src="images/hero/hero-cheetah.webp" alt="" width="1600" height="800">
+              <div class="container hero-content">
+                <p class="eyebrow">New drop</p>
+                <h1 class="hero-title">The Cheetah collection</h1>
+                <p class="hero-text">Hand-drawn spots on heavyweight cotton. Built for speed.</p>
+                <a class="btn btn-accent" href="shop.html?animal=cheetah">Shop cheetah</a>
+              </div>
+            </div>
+            <div class="swiper-slide hero-slide">
+              <img class="hero-img" src="images/hero/hero-polar.webp" alt="" width="1600" height="800" loading="lazy">
+              <div class="container hero-content">
+                <p class="eyebrow">Winter is here</p>
+                <h2 class="hero-title">Polar plush season</h2>
+                <p class="hero-text">High-pile jackets and fleece that copy polar bear fur.</p>
+                <a class="btn btn-accent" href="shop.html?animal=polar">Shop polar bear</a>
+              </div>
+            </div>
+            <div class="swiper-slide hero-slide">
+              <img class="hero-img" src="images/hero/hero-wolf.webp" alt="" width="1600" height="800" loading="lazy">
+              <div class="container hero-content">
+                <p class="eyebrow">Run together</p>
+                <h2 class="hero-title">The Wolf Pack</h2>
+                <p class="hero-text">Moonlight-gray fur prints for you and your crew.</p>
+                <a class="btn btn-accent" href="shop.html?animal=wolf">Shop wolf</a>
+              </div>
+            </div>
+        </div>
+        <div class="hero-controls container">
+          <button class="hero-btn hero-prev" type="button"><span class="visually-hidden">Previous slide</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button>
+          <div class="hero-pagination"></div>
+          <button class="hero-btn hero-pause" type="button" aria-pressed="false"><span class="visually-hidden">Pause slideshow</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="i-pause" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3"/><path class="i-play" d="M7 5l12 7-12 7z" fill="currentColor"/></svg></button>
+          <button class="hero-btn hero-next" type="button"><span class="visually-hidden">Next slide</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="collections-heading">
+      <div class="section-head">
+        <h2 id="collections-heading">Shop by animal</h2>
+        <a class="link-arrow" href="shop.html">View all products</a>
+      </div>
+      <ul class="collection-grid">
+          <li class="collection-card reveal">
+            <a href="shop.html?animal=cheetah">
+              <img src="images/patterns/cheetah.webp" alt="" width="600" height="450" loading="lazy">
+              <span class="collection-name">Cheetah</span>
+              <span class="collection-tag">Built for speed</span>
+            </a>
+          </li>
+          <li class="collection-card reveal">
+            <a href="shop.html?animal=polar">
+              <img src="images/patterns/polar.webp" alt="" width="600" height="450" loading="lazy">
+              <span class="collection-name">Polar bear</span>
+              <span class="collection-tag">Soft armor for cold days</span>
+            </a>
+          </li>
+          <li class="collection-card reveal">
+            <a href="shop.html?animal=wolf">
+              <img src="images/patterns/wolf.webp" alt="" width="600" height="450" loading="lazy">
+              <span class="collection-name">Wolf</span>
+              <span class="collection-tag">Run with your pack</span>
+            </a>
+          </li>
+          <li class="collection-card reveal">
+            <a href="shop.html?animal=snake">
+              <img src="images/patterns/snake.webp" alt="" width="600" height="450" loading="lazy">
+              <span class="collection-name">Snake</span>
+              <span class="collection-tag">Shed the old you</span>
+            </a>
+          </li>
+      </ul>
+    </section>
+
+    <section class="section container" aria-labelledby="new-heading">
+      <div class="section-head">
+        <h2 id="new-heading">New arrivals</h2>
+        <a class="link-arrow" href="shop.html?sort=newest">See what just dropped</a>
+      </div>
+      <div class="product-grid product-grid-four">
+          <article class="product-card">
+            <a class="product-card-link" href="product.html?id=cheetah-tee">
+              <span class="product-card-media">
+                <img src="images/products/cheetah-tee-1-sm.webp" alt="Cheetah Print Tee, front view" width="400" height="400" loading="lazy">
+                <span class="badge">New</span>
+              </span>
+              <h3 class="product-card-title">Cheetah Print Tee</h3>
+            </a>
+            <p class="product-card-meta"><span>Cheetah &middot; T-shirt</span><span class="price">$35.00</span></p>
+          </article>
+          <article class="product-card">
+            <a class="product-card-link" href="product.html?id=cheetah-bomber">
+              <span class="product-card-media">
+                <img src="images/products/cheetah-bomber-1-sm.webp" alt="Cheetah Bomber Jacket, front view" width="400" height="400" loading="lazy">
+                <span class="badge">New</span>
+              </span>
+              <h3 class="product-card-title">Cheetah Bomber Jacket</h3>
+            </a>
+            <p class="product-card-meta"><span>Cheetah &middot; Jacket</span><span class="price">$95.00</span></p>
+          </article>
+          <article class="product-card">
+            <a class="product-card-link" href="product.html?id=polar-plush-jacket">
+              <span class="product-card-media">
+                <img src="images/products/polar-plush-jacket-1-sm.webp" alt="Polar Plush Jacket, front view" width="400" height="400" loading="lazy">
+                <span class="badge">New</span>
+              </span>
+              <h3 class="product-card-title">Polar Plush Jacket</h3>
+            </a>
+            <p class="product-card-meta"><span>Polar bear &middot; Jacket</span><span class="price">$120.00</span></p>
+          </article>
+          <article class="product-card">
+            <a class="product-card-link" href="product.html?id=wolf-pack-hoodie">
+              <span class="product-card-media">
+                <img src="images/products/wolf-pack-hoodie-1-sm.webp" alt="Wolf Pack Hoodie, front view" width="400" height="400" loading="lazy">
+                <span class="badge">New</span>
+              </span>
+              <h3 class="product-card-title">Wolf Pack Hoodie</h3>
+            </a>
+            <p class="product-card-meta"><span>Wolf &middot; Hoodie</span><span class="price">$70.00</span></p>
+          </article>
+      </div>
+    </section>
+
+    <section class="manifesto" aria-labelledby="manifesto-heading">
+      <div class="container manifesto-inner reveal">
+        <h2 id="manifesto-heading">Wear the wild.</h2>
+        <p>Every Fera collection starts with one animal: how it moves, where it lives, and what makes it survive. Then we turn that into prints and textures you can wear on the street.</p>
+        <a class="btn btn-outline-light" href="lookbook.html">Read the Lookbook</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="logo logo-footer">FERA</p>
+        <p>Streetwear inspired by the animal kingdom. Every collection, one animal.</p>
+        <p class="footer-social">Follow us: <span class="mono">@fera.wild</span></p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <h2 class="footer-heading">Explore</h2>
+        <ul>
+          <li><a href="shop.html">Shop all</a></li>
+          <li><a href="lookbook.html">Lookbook</a></li>
+          <li><a href="about.html">About Fera</a></li>
+          <li><a href="contact.html">Contact and FAQ</a></li>
+          <li><a href="cart.html">Your cart</a></li>
+        </ul>
+      </nav>
+      <form class="newsletter" data-newsletter novalidate>
+        <h2 class="footer-heading" id="newsletter-heading">Join the pack</h2>
+        <p id="newsletter-desc">New drops and early access, about twice a month.</p>
+        <label for="newsletter-email">Email address</label>
+        <div class="newsletter-row">
+          <input id="newsletter-email" name="email" type="email" autocomplete="email" required aria-describedby="newsletter-desc newsletter-msg">
+          <button class="btn btn-accent" type="submit">Sign up</button>
+        </div>
+        <p class="form-msg" id="newsletter-msg" role="status"></p>
+      </form>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span data-year>2026</span> Fera. Student project: products are not for sale.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/vendor/swiper-bundle.min.js" defer></script>
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/home.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Fera</title>
+  <meta name="description" content="Contact Fera about orders, sizing or collaborations, and find quick answers to common questions.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">FERA<span class="visually-hidden"> home</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list">
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+          <span class="visually-hidden">Menu</span>
+        </button>
+        <ul id="nav-list" class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="lookbook.html">Lookbook</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="cart-link" href="cart.html">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 7h12l-1 13H7L6 7Zm3 0a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span class="cart-text">Cart</span>
+        <span class="cart-count" data-cart-count>0</span><span class="visually-hidden"> items</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="page-head container">
+      <h1>Contact us</h1>
+      <p>Questions about an order, sizing or collabs? Send us a message and we&rsquo;ll answer within 2 business days.</p>
+    </div>
+    <div class="container contact-layout">
+      <section class="contact-form-wrap" aria-labelledby="form-heading">
+        <h2 id="form-heading">Send a message</h2>
+        <p class="form-note">Fields marked <span aria-hidden="true">*</span><span class="visually-hidden">with an asterisk</span> are required.</p>
+        <form class="contact-form" data-contact-form novalidate>
+          <div class="field">
+            <label for="c-name">Full name <span aria-hidden="true">*</span></label>
+            <input id="c-name" name="name" type="text" autocomplete="name" required minlength="2" aria-describedby="c-name-error">
+            <p class="field-error" id="c-name-error"></p>
+          </div>
+          <div class="field">
+            <label for="c-email">Email <span aria-hidden="true">*</span></label>
+            <input id="c-email" name="email" type="email" autocomplete="email" required aria-describedby="c-email-error">
+            <p class="field-error" id="c-email-error"></p>
+          </div>
+          <div class="field">
+            <label for="c-topic">Topic <span aria-hidden="true">*</span></label>
+            <select id="c-topic" name="topic" required aria-describedby="c-topic-error">
+              <option value="">Choose a topic</option>
+              <option value="order">An order I placed</option>
+              <option value="sizing">Sizing and fit</option>
+              <option value="collab">Collabs and press</option>
+              <option value="other">Something else</option>
+            </select>
+            <p class="field-error" id="c-topic-error"></p>
+          </div>
+          <div class="field" data-order-field hidden>
+            <label for="c-order">Order number</label>
+            <input id="c-order" name="order" type="text" inputmode="numeric" pattern="FR-[0-9]{5}" placeholder="FR-12345" aria-describedby="c-order-hint c-order-error">
+            <p class="field-hint" id="c-order-hint">Format: FR- followed by 5 digits.</p>
+            <p class="field-error" id="c-order-error"></p>
+          </div>
+          <div class="field">
+            <label for="c-message">Message <span aria-hidden="true">*</span></label>
+            <textarea id="c-message" name="message" rows="6" required minlength="20" maxlength="500" aria-describedby="c-message-count c-message-error"></textarea>
+            <p class="field-hint" id="c-message-count" aria-live="polite">0 of 500 characters (minimum 20)</p>
+            <p class="field-error" id="c-message-error"></p>
+          </div>
+          <div class="field field-check">
+            <input id="c-consent" name="consent" type="checkbox" required aria-describedby="c-consent-error">
+            <label for="c-consent">I agree that Fera can use my email to reply to this message. <span aria-hidden="true">*</span></label>
+            <p class="field-error" id="c-consent-error"></p>
+          </div>
+          <button class="btn btn-accent" type="submit">Send message</button>
+          <div class="form-success" data-form-success tabindex="-1" hidden>
+            <h3>Message sent</h3>
+            <p>Thanks! This is a student project, so no email was actually sent, but your form passed every check.</p>
+          </div>
+        </form>
+      </section>
+
+      <aside class="contact-side" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Quick answers</h2>
+        <div class="accordion">
+          <h3 class="accordion-heading">
+            <button type="button" class="accordion-btn" aria-expanded="false" aria-controls="faq-1" id="faq-1-btn">How long does shipping take?</button>
+          </h3>
+          <div class="accordion-panel" id="faq-1" role="region" aria-labelledby="faq-1-btn" hidden>
+            <p>Orders ship in 1 to 2 business days and usually arrive within 5 business days in the US.</p>
+          </div>
+          <h3 class="accordion-heading">
+            <button type="button" class="accordion-btn" aria-expanded="false" aria-controls="faq-2" id="faq-2-btn">Can I return something?</button>
+          </h3>
+          <div class="accordion-panel" id="faq-2" role="region" aria-labelledby="faq-2-btn" hidden>
+            <p>Yes. Unworn items with tags can be returned within 30 days for a full refund.</p>
+          </div>
+          <h3 class="accordion-heading">
+            <button type="button" class="accordion-btn" aria-expanded="false" aria-controls="faq-3" id="faq-3-btn">Do you use real fur?</button>
+          </h3>
+          <div class="accordion-panel" id="faq-3" role="region" aria-labelledby="faq-3-btn" hidden>
+            <p>Never. Every texture is printed or knitted from synthetic or cotton fibers.</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <h2>Other ways to reach us</h2>
+          <p><span class="mono">hello@fera.example</span></p>
+          <p>Instagram and TikTok: <span class="mono">@fera.wild</span></p>
+          <p>Support hours: Monday to Friday, 9 am to 5 pm</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="logo logo-footer">FERA</p>
+        <p>Streetwear inspired by the animal kingdom. Every collection, one animal.</p>
+        <p class="footer-social">Follow us: <span class="mono">@fera.wild</span></p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <h2 class="footer-heading">Explore</h2>
+        <ul>
+          <li><a href="shop.html">Shop all</a></li>
+          <li><a href="lookbook.html">Lookbook</a></li>
+          <li><a href="about.html">About Fera</a></li>
+          <li><a href="contact.html">Contact and FAQ</a></li>
+          <li><a href="cart.html">Your cart</a></li>
+        </ul>
+      </nav>
+      <form class="newsletter" data-newsletter novalidate>
+        <h2 class="footer-heading" id="newsletter-heading">Join the pack</h2>
+        <p id="newsletter-desc">New drops and early access, about twice a month.</p>
+        <label for="newsletter-email">Email address</label>
+        <div class="newsletter-row">
+          <input id="newsletter-email" name="email" type="email" autocomplete="email" required aria-describedby="newsletter-desc newsletter-msg">
+          <button class="btn btn-accent" type="submit">Sign up</button>
+        </div>
+        <p class="form-msg" id="newsletter-msg" role="status"></p>
+      </form>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span data-year>2026</span> Fera. Student project: products are not for sale.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/contact.js" defer></script>
+</body>
+</html>
